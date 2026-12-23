@@ -1,7 +1,5 @@
 # AlphaReview paper template
 
-> **Not usable yet.** The self-check depends on the [gate](https://github.com/AlphaReview-Org/gate) image, which has not been published. Until it is, the self-check workflow in this repository fails.
-
 A complete, minimal submission: a TeX paper, one Lean theorem, one Z3 check, the
 manifest and the self-check workflow. Copy it, replace the content, keep the shape.
 
