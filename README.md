@@ -39,5 +39,11 @@ builder run --src . --sha "$(git rev-parse HEAD)" --no-sandbox
 
 ## Submit
 
-Make the repository public, install the AlphaReview app on it, wait for a green
-self-check, then submit the branch or tag at alphareview.org/submit.
+1. Make the repository public.
+2. Put your GitHub username in `alphareview.toml` under `[[authors]]` (`github = "..."`).
+   This is how AlphaReview knows the repository is yours to submit.
+3. Wait for a green self-check on the commit.
+4. Sign in at alphareview.org with GitHub, open Submit, and enter the repository and the
+   branch or tag.
+
+There is nothing to install.
