@@ -1,0 +1,6 @@
+name: AlphaReview self-check
+on: [push, workflow_dispatch]
+jobs:
+  gate:
+    uses: AlphaReview-Org/gate/.github/workflows/gate.yml@v1
+    permissions: { contents: read }

@@ -1,0 +1,47 @@
+# AlphaReview manifest. Every field is checked at submission.
+schema = 1
+
+[paper]
+title = "Commutativity of addition, with a worked example"
+abstract = "abstract.md"          # plain text with TeX math
+main = "main.tex"
+categories = ["math.GM"]          # the first entry is the primary category
+keywords = ["template", "example"]
+license = "CC-BY-4.0"
+
+[build]
+# The container the self-check runs in, pinned by digest.
+image = "ghcr.io/alphareview-org/gate@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+# Your own command. It must succeed, but AlphaReview does not trust its
+# outputs: the checks below are rerun from a clean copy.
+command = "make verify"
+
+[[authors]]
+name = "Your Name"
+github = "your-github-username"   # you confirm by signing in
+# orcid = "0000-0000-0000-0000"
+
+[ai]
+disclosure = "Say here how AI was used: which parts were drafted, searched or proved by an agent, and what the authors checked."
+
+[proofs]
+lean = { dir = "lean", toolchain_file = "lean/lean-toolchain" }
+z3 = { files = ["z3/*.smt2"], expect = "unsat" }
+
+# The claims ledger: every theorem of the paper, and what backs it.
+[[claims]]
+id = "thm:comm"
+label = "Theorem 1"
+status = "lean"                   # lean | coq | z3 | informal
+artifact = "lean/Paper.lean#add_comm'"
+
+[[claims]]
+id = "lem:bound"
+label = "Lemma 2"
+status = "z3"
+artifact = "z3/bound.smt2"
+
+[[claims]]
+id = "rem:scope"
+label = "Remark 3"
+status = "informal"               # allowed, and shown publicly as not machine-checked

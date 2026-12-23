@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Commutativity of addition, with a worked example}
+\author{Your Name}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We restate the commutativity of addition on the natural numbers as a worked example of
+an AlphaReview submission.
+\end{abstract}
+
+\begin{theorem}\label{thm:comm}
+For all natural numbers $a$ and $b$, $a + b = b + a$.
+\end{theorem}
+\begin{proof}
+Formalised in Lean 4 as \texttt{add\_comm'} in \texttt{lean/Paper.lean}.
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+No integer $x$ satisfies $2 < x < 3$.
+\end{lemma}
+\begin{proof}
+Checked by Z3 in \texttt{z3/bound.smt2}, which is unsatisfiable.
+\end{proof}
+
+\begin{remark}\label{rem:scope}
+This remark is not machine-checked and is listed as informal in the claims ledger.
+\end{remark}
+\end{document}

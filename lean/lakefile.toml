@@ -1,0 +1,4 @@
+name = "paper"
+
+[[lean_lib]]
+name = "Paper"
