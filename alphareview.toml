@@ -11,7 +11,7 @@ license = "CC-BY-4.0"
 
 [build]
 # The container the self-check runs in, pinned by digest.
-image = "ghcr.io/alphareview-org/gate@sha256:f7b9cc20b71ebbc49667ea11df251613c13058f4c86fe4086e936abdf3c646be"
+image = "ghcr.io/alphareview-org/gate@sha256:3eeb6c5fcbfe2b406b97a34bb13ce7ae4d77601afc48736de69bfb443431a20c"
 # Your own command. It must succeed, but AlphaReview does not trust its
 # outputs: the checks below are rerun from a clean copy.
 command = "make verify"
